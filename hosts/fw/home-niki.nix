@@ -36,5 +36,4 @@
   };
 
   services.syncthing.enable = true;
-  programs.keepassxc.enable = true;
 }
