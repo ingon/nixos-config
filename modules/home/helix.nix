@@ -28,11 +28,17 @@ in
           command = "nixd";
           config.nixd.formatting.command = [ "nixpkgs-fmt" ];
         };
-        language = [{
-          name = "nix";
-          auto-format = true;
-          language-servers = [ "nixd" ];
-        }];
+        language-server.gopls.config = {
+          "formatting.local" = "github.com/connet-dev/connet";
+          "formatting.gofumpt" = true;
+        };
+        language = [
+          {
+            name = "nix";
+            auto-format = true;
+            language-servers = [ "nixd" ];
+          }
+        ];
       };
       settings = {
         theme = "molokai-niki";

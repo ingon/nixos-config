@@ -49,8 +49,37 @@
   services.xserver.enable = true;
 
   # Enable the GNOME Desktop Environment.
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
+  # services.displayManager.gdm.enable = true;
+  # services.desktopManager.gnome.enable = true;
+  # services.desktopManager.gnome.extraGSettingsOverrides = ''
+  #   [org.gnome.mutter]
+  #   experimental-features=['scale-monitor-framebuffer', 'xwayland-native-scaling']
+  # '';
+  # programs.dconf.profiles.users.databases = [{
+  #   settings = {
+  #     "org/gnome/mutter" = {
+  #       experimental-features = [
+  #         "scale-monitor-framebuffer" # Enables fractional scaling (125% 150% 175%)
+  #         "variable-refresh-rate" # Enables Variable Refresh Rate (VRR) on compatible displays
+  #         "xwayland-native-scaling" # Scales Xwayland applications to look crisp on HiDPI screens
+  #         "autoclose-xwayland" # automatically terminates Xwayland if all relevant X11 clients are gone
+  #       ];
+  #     };
+  #   };
+  # }];
+
+  # Enable KDE
+  # services.desktopManager.plasma6.enable = true;
+  # services.displayManager.sddm.enable = true;
+  # services.displayManager.sddm.wayland.enable = true;
+
+  # Enable Cinnamon
+  services.xserver.desktopManager.cinnamon.enable = true;
+  services.xserver.displayManager.lightdm.enable = true;
+  services.xserver.desktopManager.cinnamon.extraGSettingsOverrides = ''
+    [org.cinnamon.muffin]
+    experimental-features=['scale-monitor-framebuffer', 'x11-randr-fractional-scaling']
+  '';
 
   # Configure keymap in X11
   services.xserver.xkb = {

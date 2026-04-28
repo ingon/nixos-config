@@ -11,6 +11,7 @@
     pkgs.opvaultfx
     pkgs.authenticator
     pkgs.unstable.gajim
+    pkgs.obsidian
   ];
 
   imports = [
@@ -26,6 +27,7 @@
       monospace-font-name = "MesloLGM Nerd Font Mono 10";
       color-scheme = "prefer-dark";
       scaling-factor = lib.gvariant.mkUint32 2;
+      # text-scaling-factor = 0.8;
       show-battery-percentage = true;
     };
     "org/gnome/settings-daemon/plugins/color" = {
