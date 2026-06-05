@@ -117,7 +117,7 @@
     shell = pkgs.fish;
   };
 
-  programs.adb.enable = true;
+  # programs.adb.enable = true;
 
   # Install firefox.
   programs.firefox.enable = true;

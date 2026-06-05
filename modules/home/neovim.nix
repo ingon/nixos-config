@@ -15,9 +15,12 @@ in
 
     programs.neovim = {
       enable = true;
+      withRuby = false;
+      withPython3 = false;
       plugins = with pkgs.vimPlugins; [
         {
           plugin = vim-airline;
+          type = "viml";
           config = ''
             set laststatus=2
             let g:airline_powerline_fonts=1
@@ -27,18 +30,21 @@ in
         }
         {
           plugin = vim-airline-themes;
+          type = "viml";
           config = ''
             let g:airline_theme='molokai'
           '';
         }
         {
           plugin = nerdtree;
+          type = "viml";
           config = ''
             nmap <silent> <leader>r :NERDTreeFind<CR>
           '';
         }
         {
           plugin = vim-nerdtree-tabs;
+          type = "viml";
           config = ''
             nmap <silent> <leader>t :NERDTreeTabsToggle<CR>
             let g:nerdtree_tabs_open_on_console_startup=1
@@ -46,9 +52,10 @@ in
           '';
         }
         vim-surround
-        ctrlp
+        ctrlp-vim
         {
           plugin = molokai;
+          type = "viml";
           config = ''
             set termguicolors
             set background=dark
@@ -59,6 +66,7 @@ in
         vim-easymotion
         {
           plugin = vim-gitgutter;
+          type = "viml";
           config = ''
             let g:airline#extensions#hunks#non_zero_only=1
           '';
@@ -66,6 +74,7 @@ in
         vim-commentary
       ] ++ lib.optional cfg.enableVimgo {
         plugin = pkgs.vimPlugins.vim-go;
+        type = "viml";
         config = ''
           let g:go_highlight_extra_types=1
           let g:go_highlight_fields=1

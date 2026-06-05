@@ -12,6 +12,7 @@
     pkgs.authenticator
     pkgs.unstable.gajim
     pkgs.obsidian
+    pkgs.android-tools
   ];
 
   imports = [
