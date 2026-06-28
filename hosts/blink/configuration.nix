@@ -13,8 +13,10 @@
     ];
 
   # Bootloader.
-  boot.loader.systemd-boot.enable = true;
+  # boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.limine.enable = true;
+  boot.loader.limine.secureBoot.enable = true;
 
   boot.initrd.luks.devices."luks-a3077220-3e6d-4f0c-ac22-b3460a40d96a".device = "/dev/disk/by-uuid/a3077220-3e6d-4f0c-ac22-b3460a40d96a";
 
@@ -93,6 +95,7 @@
 
   environment.systemPackages = with pkgs; [
     gnome-tweaks
+    sbctl
   ];
 
   services.openssh = {
