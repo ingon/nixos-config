@@ -45,6 +45,8 @@
     LC_TIME = "en_US.UTF-8";
   };
 
+  i18n.extraLocales = [ "bg_BG.UTF-8/UTF-8" ];
+
   # Enable the X11 windowing system.
   services.xserver.enable = true;
 
