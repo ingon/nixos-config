@@ -151,6 +151,64 @@
     openFirewall = true;
   };
 
+  services.tailscale = {
+    enable = true;
+    useRoutingFeatures = "client";
+  };
+
+  services.restic.backups.syncthing = {
+    repositoryFile = "/var/lib/restic/repository";
+    passwordFile = "/var/lib/restic/password";
+    environmentFile = "/var/lib/restic/aws.env";
+
+    dynamicFilesFrom = ''
+      cat /var/lib/restic/paths
+    '';
+
+    initialize = true;
+    createWrapper = true;
+
+    pruneOpts = [
+      "--keep-within 2d"
+      "--keep-daily 7"
+      "--keep-weekly 4"
+      "--keep-monthly 12"
+      "--keep-yearly 5"
+    ];
+
+    timerConfig = {
+      OnCalendar = "*-*-* 00,08,16:00:00";
+      Persistent = true;
+      RandomizedDelaySec = "15m";
+    };
+  };
+
+  systemd.services.restic-backup-failure-ntfy = {
+    description = "Notify via ntfy when Syncthing restic backup fails";
+
+    serviceConfig = {
+      Type = "oneshot";
+    };
+
+    script = ''
+      topic="$(${pkgs.coreutils}/bin/cat /var/lib/restic/ntfy-topic)"
+
+      ${pkgs.curl}/bin/curl \
+        --fail \
+        --silent \
+        --show-error \
+        -H "Title: Restic backup failed" \
+        -H "Priority: high" \
+        -H "Tags: warning,floppy_disk" \
+        -d "Syncthing restic backup failed on fw. Check restic-backups-syncthing.service." \
+        "https://ntfy.sh/$topic"
+    '';
+  };
+
+  systemd.services.restic-backups-syncthing = {
+    unitConfig.OnFailure = "restic-backup-failure-ntfy.service";
+  };
+
   boot.kernel.sysctl."net.core.rmem_max" = 7500000;
   boot.kernel.sysctl."net.core.wmem_max" = 7500000;
 
