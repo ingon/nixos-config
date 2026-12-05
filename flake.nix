@@ -11,9 +11,10 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     opvaultfx.url = "github:ingon/opvaultfx/master";
     connet.url = "github:connet-dev/connet/v0.15.3";
+    peerunlock.url = "github:peerunlock/peerunlock/cf231574e4ce3b22434b93e21180e0488fb1d4ce";
   };
 
-  outputs = { nixpkgs, nixpkgs-unstable, home-manager, nixos-hardware, opvaultfx, connet, ... }:
+  outputs = { nixpkgs, nixpkgs-unstable, home-manager, nixos-hardware, opvaultfx, connet, peerunlock, ... }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -59,6 +60,7 @@
           system = "x86_64-linux";
           modules = [
             ({ ... }: { nixpkgs.overlays = [ overlay-unstable ]; })
+            peerunlock.nixosModules.default
             ./hosts/hmac/configuration.nix
             home-manager.nixosModules.home-manager
             {
