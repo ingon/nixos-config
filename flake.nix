@@ -2,16 +2,16 @@
   description = "NixOS configuration";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     opvaultfx.url = "github:ingon/opvaultfx/master";
     connet.url = "github:connet-dev/connet/v0.15.3";
-    peerunlock.url = "github:peerunlock/peerunlock/cf231574e4ce3b22434b93e21180e0488fb1d4ce";
+    peerunlock.url = "github:peerunlock/peerunlock/v0.1.1";
   };
 
   outputs = { nixpkgs, nixpkgs-unstable, home-manager, nixos-hardware, opvaultfx, connet, peerunlock, ... }:
