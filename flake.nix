@@ -75,6 +75,7 @@
           system = "x86_64-linux";
           modules = [
             ({ ... }: { nixpkgs.overlays = [ overlay-unstable ]; })
+            peerunlock.nixosModules.default
             ./hosts/blink/configuration.nix
             home-manager.nixosModules.home-manager
             {

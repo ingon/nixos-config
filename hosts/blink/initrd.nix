@@ -3,17 +3,26 @@
 let
   interface = "wlo1";
   deviceUnit = "sys-subsystem-net-devices-${interface}.device";
+  tpmUnit = "dev-tpmrm0.device";
 in
 {
-  boot.initrd = {
-    kernelModules = [ "iwlwifi" "iwlmvm" ];
+  boot.kernelParams = [ "systemd.credentials_boot_policy=strict" ];
 
-    secrets."/etc/initrd-wifi.conf" = "/etc/secrets/initrd/guest-wifi.conf";
-    secrets."/etc/peerunlock/identity.key" = "/etc/peerunlock/identity.key";
+  boot.initrd = {
+    kernelModules = [ "iwlwifi" "iwlmvm" "ccm" "ctr" ];
+
+    extraFirmwarePaths = [ "iwlwifi-so-a0-hr-b0-89.ucode" ];
 
     services.resolved.enable = true;
 
     systemd = {
+      tpm2.enable = true;
+
+      contents = {
+        "/etc/credstore.encrypted/identity.cred".source = ./sealed/identity.cred;
+        "/etc/credstore.encrypted/wifi.cred".source = ./sealed/wifi.cred;
+      };
+
       storePaths = [ pkgs.wpa_supplicant ];
 
       network = {
@@ -30,8 +39,10 @@ in
       services.initrd-wifi = {
         description = "Connect to guest Wi-Fi in initrd";
         wantedBy = [ "initrd.target" ];
+
         bindsTo = [ deviceUnit ];
-        after = [ deviceUnit ];
+        requires = [ tpmUnit ];
+        after = [ deviceUnit tpmUnit ];
 
         conflicts = [
           "shutdown.target"
@@ -50,8 +61,16 @@ in
 
         serviceConfig = {
           Type = "simple";
-          ExecStart = "${pkgs.wpa_supplicant}/bin/wpa_supplicant -i ${interface} -c /etc/initrd-wifi.conf";
+          LoadCredentialEncrypted = "wifi.conf:/etc/credstore.encrypted/wifi.cred";
+          ExecStart = "${pkgs.wpa_supplicant}/bin/wpa_supplicant -i ${interface} -c %d/wifi.conf";
         };
+      };
+
+      services.peerunlock = {
+        requires = [ tpmUnit ];
+        after = [ tpmUnit ];
+
+        serviceConfig.LoadCredentialEncrypted = "identity:/etc/credstore.encrypted/identity.cred";
       };
     };
 
@@ -59,7 +78,8 @@ in
       enable = true;
 
       target = "luks-e4abce72-7885-409c-9358-d53176481adf";
-      runtimeIdentityFile = "/etc/peerunlock/identity.key";
+
+      runtimeIdentityFile = "/run/credentials/peerunlock.service/identity";
 
       authorizedPeers = {
         fw = "5268a53f02a5c7056dfc89248f45b7f64a4eb10d4176b8c54f5d966784f88933";
