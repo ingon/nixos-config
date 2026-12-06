@@ -8,8 +8,7 @@ in
   boot.initrd = {
     kernelModules = [ "8852bu" ];
 
-    secrets."/etc/initrd-wifi.conf" =
-      "/etc/secrets/initrd/guest-wifi.conf";
+    secrets."/etc/initrd-wifi.conf" = "/etc/secrets/initrd/guest-wifi.conf";
 
     services.resolved.enable = true;
 
