@@ -22,7 +22,6 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 3;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_12;
   boot.kernel.sysctl = { "vm.swappiness" = 100; };
   boot.kernelParams = [ "zswap.enabled=0" ];
 

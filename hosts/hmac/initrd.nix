@@ -14,8 +14,6 @@ in
     services.resolved.enable = true;
 
     systemd = {
-      enable = true;
-
       storePaths = [ pkgs.wpa_supplicant ];
 
       network = {
