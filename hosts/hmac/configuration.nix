@@ -8,6 +8,7 @@
   imports = [
     ./hardware-configuration.nix
     ./initrd.nix
+    ./ntfy.nix
     ../../modules/system
   ];
 
