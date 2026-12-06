@@ -20,22 +20,6 @@
         "type": "github"
       }
     },
-    "crane": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794962885,
-        "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
-        "owner": "ipetkov",
-        "repo": "crane",
-        "rev": "95e62def851e9d650f0eab63cb4f59a3306e20bd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ipetkov",
-        "repo": "crane",
-        "type": "github"
-      }
-    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -200,8 +184,8 @@
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-unstable",
         "repo": "nixpkgs",
+        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
         "type": "github"
       }
     },
@@ -227,9 +211,26 @@
     },
     "peerunlock": {
       "inputs": {
-        "crane": "crane",
-        "nixpkgs": "nixpkgs_5"
+        "nixpkgs": "nixpkgs_5",
+        "releaseSrc": "releaseSrc"
       },
+      "locked": {
+        "lastModified": 1796584686,
+        "narHash": "sha256-LGzB1Sq5XRPEqo/CKEDgDQux+Fp6bPc1PHfDnV4AAAM=",
+        "owner": "peerunlock",
+        "repo": "peerunlock-nixos",
+        "rev": "971e8a1a6951f15f1c7d234e508bcb65e936d338",
+        "type": "github"
+      },
+      "original": {
+        "owner": "peerunlock",
+        "ref": "v0.1.1",
+        "repo": "peerunlock-nixos",
+        "type": "github"
+      }
+    },
+    "releaseSrc": {
+      "flake": false,
       "locked": {
         "lastModified": 1796521447,
         "narHash": "sha256-iMEbPkbmTk/qDrHdvt3bHfEVf56fi1TchJzP6N4uark=",

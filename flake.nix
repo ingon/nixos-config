@@ -11,7 +11,7 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     opvaultfx.url = "github:ingon/opvaultfx/master";
     connet.url = "github:connet-dev/connet/v0.15.3";
-    peerunlock.url = "github:peerunlock/peerunlock/v0.1.1";
+    peerunlock.url = "github:peerunlock/peerunlock-nixos/v0.1.1";
   };
 
   outputs = { nixpkgs, nixpkgs-unstable, home-manager, nixos-hardware, opvaultfx, connet, peerunlock, ... }:
