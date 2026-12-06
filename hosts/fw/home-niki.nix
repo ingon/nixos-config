@@ -13,6 +13,7 @@
     pkgs.unstable.gajim
     pkgs.obsidian
     pkgs.android-tools
+    pkgs.peerunlock
   ];
 
   imports = [
