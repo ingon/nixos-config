@@ -215,16 +215,16 @@
         "releaseSrc": "releaseSrc"
       },
       "locked": {
-        "lastModified": 1796584686,
-        "narHash": "sha256-LGzB1Sq5XRPEqo/CKEDgDQux+Fp6bPc1PHfDnV4AAAM=",
+        "lastModified": 1796774635,
+        "narHash": "sha256-BNSfZV0aez4xTdoZqYpPdfrJTI38Fk5tbBG7pbCdZ1Q=",
         "owner": "peerunlock",
         "repo": "peerunlock-nixos",
-        "rev": "971e8a1a6951f15f1c7d234e508bcb65e936d338",
+        "rev": "9d443500f645dfe967ab367531fce0faaf4823e7",
         "type": "github"
       },
       "original": {
         "owner": "peerunlock",
-        "ref": "v0.1.1",
+        "ref": "v0.1.2",
         "repo": "peerunlock-nixos",
         "type": "github"
       }
@@ -232,16 +232,16 @@
     "releaseSrc": {
       "flake": false,
       "locked": {
-        "lastModified": 1796521447,
-        "narHash": "sha256-iMEbPkbmTk/qDrHdvt3bHfEVf56fi1TchJzP6N4uark=",
+        "lastModified": 1796768991,
+        "narHash": "sha256-Dx5EW0oF9T2NyGqqha6ix3HOJywymloITO9EoUhIa2I=",
         "owner": "peerunlock",
         "repo": "peerunlock",
-        "rev": "33156ce712742e5de07cf8ff41c32e9747255601",
+        "rev": "5524f38600ec66247f7a6ed791a87f0bb846f5e5",
         "type": "github"
       },
       "original": {
         "owner": "peerunlock",
-        "ref": "v0.1.1",
+        "ref": "v0.1.2",
         "repo": "peerunlock",
         "type": "github"
       }
