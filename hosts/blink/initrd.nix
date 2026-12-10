@@ -83,6 +83,7 @@ in
 
       authorizedPeers = {
         fw = "5268a53f02a5c7056dfc89248f45b7f64a4eb10d4176b8c54f5d966784f88933";
+        p9 = "fbd4f75dffcf59d6612daaf6bd41500a6e059a4d18dd16e66bd69561cb98eb5d";
       };
     };
   };
